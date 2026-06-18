@@ -1,4 +1,14 @@
-import type { ProjectStatus } from '@/constants/enums';
+import type { MilestoneStatus, ProjectStatus } from '@/constants/enums';
+
+export interface ProjectMilestone {
+  id: string;
+  name: string;
+  description: string;
+  targetAmount: number;
+  deadline: string;
+  status: MilestoneStatus;
+  completedAt?: string;
+}
 
 export interface CharityProject {
   id: string;
@@ -10,6 +20,7 @@ export interface CharityProject {
   startDate: string;
   endDate: string;
   status: ProjectStatus;
+  milestones: ProjectMilestone[];
 }
 
 export interface CharityDonationRank {

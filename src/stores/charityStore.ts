@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue';
 import { defineStore } from 'pinia';
-import { ProjectStatus } from '@/constants/enums';
+import { MilestoneStatus, ProjectStatus } from '@/constants/enums';
 import { createCharityMock } from '@/mock/charityMock';
 import { recordAuditLog } from '@/utils/audit-log';
 import type { CharityDonationRank, CharityProject } from '@/types/charity';
@@ -31,11 +31,39 @@ export const useCharityStore = defineStore('charity', () => {
     }))
   );
 
+  function updateMilestoneStatus(project: CharityProject): void {
+    const overallProgress = project.currentAmount / project.targetAmount;
+    const milestoneCount = project.milestones.length;
+
+    project.milestones.forEach((milestone, index) => {
+      const completedThreshold = (index + 1) / milestoneCount;
+      const startedThreshold = index / milestoneCount;
+
+      if (overallProgress >= completedThreshold) {
+        if (milestone.status !== MilestoneStatus.COMPLETED) {
+          milestone.status = MilestoneStatus.COMPLETED;
+          milestone.completedAt = new Date().toISOString().slice(0, 10);
+        }
+      } else if (overallProgress >= startedThreshold) {
+        if (milestone.status === MilestoneStatus.PENDING) {
+          milestone.status = MilestoneStatus.IN_PROGRESS;
+        }
+      }
+    });
+
+    if (overallProgress >= 1 && project.status !== ProjectStatus.COMPLETED) {
+      project.status = ProjectStatus.COMPLETED;
+    } else if (overallProgress > 0 && project.status === ProjectStatus.UPCOMING) {
+      project.status = ProjectStatus.ACTIVE;
+    }
+  }
+
   function donate(projectId: string, amount: number, operator: string): void {
     const project = projects.value.find((item) => item.id === projectId);
     if (!project) return;
     project.currentAmount += amount;
     project.participants += 1;
+    updateMilestoneStatus(project);
     recordAuditLog({
       operator,
       action: 'CHARITY_DONATION',

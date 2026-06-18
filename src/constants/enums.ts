@@ -19,6 +19,12 @@ export enum ProjectStatus {
   COMPLETED = 'COMPLETED'
 }
 
+export enum MilestoneStatus {
+  PENDING = 'PENDING',
+  IN_PROGRESS = 'IN_PROGRESS',
+  COMPLETED = 'COMPLETED'
+}
+
 export const CarbonCategoryLabel: Record<CarbonCategory, string> = {
   [CarbonCategory.TRANSPORT]: '交通',
   [CarbonCategory.DIET]: '饮食',
@@ -38,5 +44,11 @@ export const ProjectStatusLabel: Record<ProjectStatus, string> = {
   [ProjectStatus.UPCOMING]: '即将开始',
   [ProjectStatus.ACTIVE]: '进行中',
   [ProjectStatus.COMPLETED]: '已完成'
+};
+
+export const MilestoneStatusLabel: Record<MilestoneStatus, string> = {
+  [MilestoneStatus.PENDING]: '未开始',
+  [MilestoneStatus.IN_PROGRESS]: '进行中',
+  [MilestoneStatus.COMPLETED]: '已完成'
 };
 

@@ -7,6 +7,14 @@
         <DataCard label="参与人数" :value="totalParticipants" suffix=" 人" />
         <DataCard label="项目数量" :value="projects.length" suffix=" 个" />
       </div>
+
+      <section class="panel full-width">
+        <h2>公益项目</h2>
+        <div class="project-cards">
+          <CharityProjectCard v-for="project in projects" :key="project.id" :project="project" />
+        </div>
+      </section>
+
       <div class="dashboard-grid">
         <section class="panel wide"><h2>项目进度</h2><CharityProgressChart :projects="projects" /></section>
         <section class="panel"><h2>捐赠排行</h2><RankList :items="donationRank" /></section>
@@ -23,6 +31,7 @@ import { RouterLink } from 'vue-router';
 import CharityProgressChart from '@/components/charts/CharityProgressChart.vue';
 import RecyclingBarChart from '@/components/charts/RecyclingBarChart.vue';
 import TrendLine from '@/components/charts/TrendLine.vue';
+import CharityProjectCard from '@/components/CharityProjectCard.vue';
 import DataCard from '@/components/common/DataCard.vue';
 import RankList from '@/components/common/RankList.vue';
 import ScreenAdapter from '@/components/common/ScreenAdapter.vue';
@@ -35,4 +44,16 @@ const trendValues = computed(() => participationTrend.value.map((item) => item.v
 const statusLabels = computed(() => statusDistribution.value.map((item) => ProjectStatusLabel[item.status]));
 const statusValues = computed(() => statusDistribution.value.map((item) => item.value));
 </script>
+
+<style scoped lang="scss">
+.project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: 1rem;
+}
+
+.panel.full-width {
+  grid-column: 1 / -1;
+}
+</style>
 
